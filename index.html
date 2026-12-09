@@ -65,9 +65,7 @@ body{overflow:hidden}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hd h1{font-size:30px}
 .hd p{margin:2px 0 0;color:#9fb3c0;font-size:14px}
-.mode{display:flex;flex:none;background:#1d3544;border-radius:999px;padding:3px;margin-left:auto}
-.mode button{border:0;background:none;color:#cfdde5;font-weight:600;font-size:14px;min-height:38px;padding:0 10px;border-radius:999px}
-.mode button[aria-pressed=true]{background:#eef4f7;color:#10222e}
+.slots button.gn{background:#1f6b45;border-color:#3ccf7a;color:#fff}.slots button.gn[aria-pressed=true]{background:#3ccf7a;border-color:#3ccf7a;color:#10222e}
 .cd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .hd{flex-wrap:wrap}
 .rf{flex:none;background:#1d3544;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;color:#eef4f7}
@@ -114,6 +112,8 @@ body{overflow:hidden}
 .tst h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}.tst{margin-top:22px}
 .tstf{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.tstf input{flex:1 1 160px;min-height:44px;font:inherit;font-size:16px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .tstf button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--night);color:#eef4f7;font-weight:600}
+.cpy{margin-top:10px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.cmh{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:22px 0 4px}.cmp td,.cmp th{font-size:14px}.cmp tr.dis td{color:var(--mid);font-weight:600}
 .err{color:var(--bad);font-size:14px;margin:8px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cam{display:block;text-decoration:none;margin-bottom:16px}
 .cam .ph{aspect-ratio:4/3;border-radius:12px;background:var(--night);display:grid;place-items:center;overflow:hidden;color:#9fb3c0;font-size:14px;text-align:center;padding:8px}
@@ -126,7 +126,7 @@ th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mute);font-size:13px}
 td svg{width:24px;height:24px;vertical-align:middle}
 .neg{color:#2b86c9;font-weight:600}.sl{color:var(--mid);font-weight:600}.pos{color:var(--bad);font-weight:600}
-.rules{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;font-size:13px;color:var(--mute)}.rules .ok{color:var(--ok);font-weight:700}.rules .mid{color:var(--mid);font-weight:700}
+.rules{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;font-size:13px;color:var(--mute)}.rules .ok{color:var(--ok);font-weight:700}.rules .mid{color:var(--mid);font-weight:700}.rules .bad{color:var(--bad);font-weight:700}
 .strip{display:flex;gap:3px;margin:6px 0 2px}.strip i{flex:1;height:14px;border-radius:3px}
 .legend{font-size:13px;color:var(--mute);margin:6px 0 0}
 .verdict{background:var(--card);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
@@ -146,12 +146,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
   <section class="pn map" aria-label="Carte"><div class="in">
     <div class="hd">
       <div><h1>Sancy · conditions</h1><p id="upd">Chargement…</p></div>
-      <div class="mode" role="group" aria-label="Mode"><button data-m="obs" aria-pressed="true">Observé</button><button data-m="prev" aria-pressed="false">Prévu</button></div>
       <button class="rf" id="rf" aria-label="Actualiser">↻</button>
     </div>
     <p class="demo" id="demo">Aperçu avec des données d'exemple : les vraies données se chargent quand l'application tourne sur ton téléphone.</p>
     <div class="fig">
-      <svg viewBox="0 150 2200 1300" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#eef4f7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">
+      <svg viewBox="0 0 2200 1450" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#eef4f7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">
         <path d="M60 1016 L320 726 L375 766 L725 361 L800 391 L880 366 L1110 516 L1170 536 L1460 941 L1610 951 L1840 666 L1915 646 L1950 641 L2135 1001" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
         <path d="M1915 646 V511" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
         <path d="M750 611 L870 851 L940 866 L1105 1126 M1025 531 L1030 636 L1065 681 L1235 851" stroke-width="2" vector-effect="non-scaling-stroke"/>
@@ -205,19 +204,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
       <a href="https://vigilance.meteofrance.fr/fr/puy-de-dome" target="_blank" rel="noopener">Vigilance 63</a>
     </div>
 
-    <h3>Tester une date et calibrer le modèle</h3>
-    <p class="legend" style="margin-top:0;font-size:15px">Où : en bas de la page <b>Glace</b>, encadré « Tester une date ».</p>
-    <ul>
-      <li><b>1.</b> Choisis une date passée, par exemple le jour d'une de tes sorties.</li>
-      <li><b>2.</b> Touche <b>Tester</b>. L'application charge les températures réelles (historique Open-Meteo) des 3 semaines précédentes au Mont-Dore, à Chaudefour, à Chastreix et à Super-Besse.</li>
-      <li><b>3.</b> Elle applique exactement les mêmes règles que pour la glace et affiche ce qu'elle aurait montré le matin de ce jour-là : pastille verte, orange ou rouge, nombre de jours de gel, seuils atteints et bande des 14 jours précédents. La pastille principale combine Mont-Dore et Chaudefour.</li>
-      <li><b>Calibrer</b> : teste les dates de tes sorties, bonnes comme mauvaises. Si une sortie où la glace était parfaite sort orange ou rouge, les seuils sont trop stricts. Si une sortie ratée sort verte, ils sont trop souples. Note les dates et les résultats, et on ajustera les seuils ensemble.</li>
-      <li>Le test a besoin du réseau et ne fonctionne que dans l'application installée, pas dans l'aperçu.</li>
-    </ul>
-
     <h3>Données</h3>
     <ul>
-      <li>Prévisions, températures, vent, pluie, neige et manteau neigeux : modèles Météo-France via Open-Meteo, calculés à l'altitude de chaque site. Ce sont des estimations, pas des mesures de station.</li>
+      <li>Prévisions, températures, vent, pluie, neige et manteau neigeux : modèle Météo-France via Open-Meteo, avec AROME HD (environ 1,5 km de résolution) sur les 2 prochains jours et ARPEGE au-delà. Les valeurs qu'AROME ne fournit pas (par exemple le manteau neigeux) sont complétées par le meilleur modèle disponible. Tout est calculé à l'altitude de chaque site : ce sont des estimations, pas des mesures de station.</li>
+      <li>Comparaison des modèles, dans le détail de chaque site : AROME HD (Météo-France), ICON (service météo allemand) et ECMWF (centre européen), toutes les 6 h sur 48 h. Une ligne en orange signale un écart de plus de 3 °C ou de 15 km/h de vent entre les modèles : la prévision est alors moins sûre.</li>
       <li>Altitudes retenues : Puy de Sancy 1886 m, Puy de Dôme 1465 m, Mont-Dore 1450 m, Chastreix 1400 m, Super-Besse 1350 m, Chaudefour 1250 m, Plaine (Clermont) 332 m.</li>
       <li>Les données se chargent à l'ouverture et avec le bouton ↻. Sans réseau, l'application affiche les dernières données reçues.</li>
       <li>METAR de Clermont-Ferrand (LFLC) : aviationweather.gov.</li>
@@ -227,24 +217,28 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
     <h3>Carte</h3>
     <ul>
       <li>Chaque site affiche le temps (soleil, éclaircies, couvert, brouillard, pluie, neige, orage) et la température au moment choisi : maintenant, demain et après-demain à 9 h et 15 h.</li>
-      <li>Couleur d'un site : vert ou orange selon les règles de la glace ci-dessous. Orange aussi si le site est brièvement positif dans la journée en cours.</li>
+      <li>Couleur d'un site : vert, orange ou rouge selon les règles de la glace ci-dessous.</li>
       <li>Ressenti (Puy de Sancy, Mont-Dore, Chaudefour) : refroidissement éolien, formule d'Environnement Canada utilisée par Météo-France, calculée sous 10 °C et au-dessus de 4,8 km/h de vent.</li>
       <li>Plaine : vent moyen, direction et humidité relative.</li>
-      <li><b>Observé</b> : les séries de gel ne comptent que les jours déjà passés. <b>Prévu</b> : elles comptent aussi les prévisions jusqu'au moment choisi.</li>
-      <li>En mode Prévu, la pastille d'un horaire est verte quand Mont-Dore et Chaudefour sont tous les deux au vert, orange si l'un des deux est orange. Les autres sites n'entrent pas en compte.</li>
+      <li>« Maintenant » : les séries de gel ne comptent que les jours déjà passés. Un horaire de demain ou d'après-demain : elles comptent aussi les prévisions jusqu'à ce moment.</li>
+      <li>Un horaire passe en vert quand les conditions glace sont réunies à ce moment-là, en prévision, au Mont-Dore et à Chaudefour tous les deux. Les autres sites n'entrent pas en compte.</li>
     </ul>
 
     <h3>Glace</h3>
     <ul>
-      <li>Jour <b>brièvement positif</b> : maximum de +3 °C au plus, et 4 h au plus au-dessus de 0 °C.</li>
-      <li><b>Vert</b> si la température moyenne du jour reste sous le seuil plusieurs jours d'affilée : 7 j à −2 °C, 6 j à −4 °C, 5 j à −6 °C ou 4 j à −8 °C, sans aucun jour positif.</li>
-      <li><b>Orange</b> si un seuil n'est atteint que grâce à des jours brièvement positifs, ou après au moins 4 j d'affilée sous −2 °C de moyenne.</li>
-      <li><b>Rouge</b> sinon.</li>
-      <li>Le chiffre en jours (par exemple « 9 j ») compte les jours d'affilée, à rebours depuis hier, dont la moyenne reste sous −2 °C (jours brièvement positifs compris).</li>
-      <li>Sous chaque site, « −6 °C : 3/5 j » indique où en est chaque seuil : vert s'il est atteint, orange s'il ne l'est que grâce à des jours brièvement positifs.</li>
-      <li>Bande de carrés : les 14 derniers jours complets, le plus ancien à gauche, hier à droite. Couleur selon le maximum du jour : bleu = négatif toute la journée, orange = brièvement positif, rouge = dégel.</li>
-      <li>Tableau : du plus récent au plus ancien, avec maximum, minimum, moyenne et heures au-dessus de 0 °C. La journée en cours n'est pas comptée dans les séries.</li>
-      <li>En mode Prévu, « Vert prévu à partir de… » donne le premier jour où le vert est atteint dans les 3 jours à venir.</li>
+      <li><b>Ce que dit la science</b> : une étude du laboratoire de glaciologie de Grenoble (avec la Fondation Petzl) sur des cascades près d'Argentière montre que la glace se forme en fonction du <b>froid cumulé</b> depuis le début de la saison : vite au début, puis plus lentement, jusqu'à un palier au bout d'environ un mois. Plusieurs jours doux au-dessus de 0 °C, nuits comprises, la fragilisent. À l'inverse, des journées douces (jusqu'à environ +5 °C) suivies de nuits à quelques degrés sous zéro sont plutôt favorables : la glace reste souple. Le principal danger est un refroidissement brutal, qui la rend cassante.</li>
+      <li><b>Jour favorable</b> : jour dont la température moyenne est négative. Il peut être passé un peu au-dessus de 0 °C dans la journée : ce qui compte, c'est qu'il ait fait majoritairement froid.</li>
+      <li><b>Jours favorables</b> (le chiffre affiché, par exemple « 11 j ») : nombre de jours favorables parmi les 21 derniers jours complets. Ils n'ont pas besoin d'être d'affilée, et quelques jours doux ne remettent pas le compteur à zéro.</li>
+      <li><b>Froid suffisant</b> : en plus, l'application vérifie qu'il a fait assez froid au total. Elle additionne les moyennes négatives des 21 jours (4 jours à −5 °C = −20) ; il faut atteindre −15 pour le vert, −8 pour l'orange. Quelques jours à peine sous 0 °C ne suffisent donc pas.</li>
+      <li><b>Nuits sans gel</b> : nombre de jours, parmi les 3 derniers, où la température n'est jamais descendue sous 0 °C.</li>
+      <li><b>Vert</b> : au moins 5 jours favorables, froid suffisant (−15), et au plus 1 nuit sans gel sur les 3 dernières.</li>
+      <li><b>Orange</b> : 3 ou 4 jours favorables avec un froid moyen (−8), ou 2 nuits sans gel sur les 3 dernières.</li>
+      <li><b>Rouge</b> : moins de 3 jours favorables ou trop peu de froid, ou 3 nuits sans gel d'affilée (dégel installé).</li>
+      <li><b>Réglage</b> : ces seuils ont été calés sur trois journées où la glace était bonne (17 décembre 2023 au Val d'Enfer, 19 janvier 2025 à Chaudefour, 2 avril 2026 au Mont-Dore), qui ressortent toutes au vert. Ils restent volontairement prudents et seront ajustés avec l'expérience, notamment sur des journées où la glace n'était pas bonne.</li>
+      <li>Bande de carrés : les 14 derniers jours complets, le plus ancien à gauche, hier à droite. Bleu = jour favorable (moyenne négative), orange = jour doux mais regel la nuit, rouge = nuit sans gel.</li>
+      <li>Tableau : du plus récent au plus ancien, avec maximum, minimum, moyenne et heures au-dessus de 0 °C. La journée en cours n'est pas comptée.</li>
+      <li>« Vert prévu à partir de… » donne le premier jour où le vert est atteint dans les 3 jours à venir.</li>
+      <li>Limite : les températures viennent d'un modèle à l'altitude du site. Il ne voit pas le froid propre à une face nord encaissée, souvent plus froide.</li>
     </ul>
 
     <h3>Vent</h3>
@@ -264,7 +258,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
       <li>Cet indice ne voit pas les couches fragiles du manteau neigeux et ne remplace ni un bulletin d'avalanche ni l'observation sur place. Météo-France ne publie pas de bulletin d'avalanche (BRA) pour le Massif central : vérifie la vigilance du Puy-de-Dôme et les infos de la station.</li>
     </ul>
 
-    <p class="sig">Dernière mise à jour : 9 décembre 2026<br>Créée par Alexandre Veyssière</p>
+        <h3>Tester une date et calibrer le modèle</h3>
+    <p class="legend" style="margin-top:0;font-size:15px">Où : en bas de la page <b>Glace</b>, encadré « Tester une date ».</p>
+    <ul>
+      <li><b>1.</b> Choisis une date passée, par exemple le jour d'une de tes sorties.</li>
+      <li><b>2.</b> Touche <b>Tester</b>. L'application charge les températures réelles (historique Open-Meteo) des 3 semaines précédentes au Mont-Dore, à Chaudefour, à Chastreix et à Super-Besse.</li>
+      <li><b>3.</b> Elle applique exactement les mêmes règles que pour la glace et affiche ce qu'elle aurait montré le matin de ce jour-là : pastille verte, orange ou rouge, jours favorables, nuits sans gel et bande des 14 jours précédents. La pastille principale combine Mont-Dore et Chaudefour.</li>
+      <li><b>Calibrer</b> : teste les dates de tes sorties, bonnes comme mauvaises. Si une sortie où la glace était parfaite sort orange ou rouge, les seuils sont trop stricts. Si une sortie ratée sort verte, ils sont trop souples. Le bouton « Copier les données », sous le résultat, copie les températures jour par jour.</li>
+      <li>Le test a besoin d'une connexion internet.</li>
+    </ul>
+
+    <p class="sig">Alex Veyssiere</p>
   </div></section>
 </div>
 
@@ -278,18 +282,21 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:1
 {
 const CFG={
   // Vert si l'une de ces séries est atteinte : [jours d'affilée, température moyenne journalière max]
-  rules:[[7,-2],[6,-4],[5,-6],[4,-8]],
-  iceOrange:4,         // orange : au moins 4 jours d'affilée sous -2 °C de moyenne
-  tolMax:3,            // jour "légèrement positif" : max ≤ +3 °C…
-  tolHours:4,          // …et au plus 4 h au-dessus de 0
+  win:21,              // fenêtre du gel cumulé (jours complets)
+  favGreen:5,          // vert : au moins 5 jours favorables (moyenne négative) sur 21…
+  favOrange:3,
+  fddGreen:-15,        // …et assez de froid au total (gel cumulé ≤ -15 °C·jours)
+  fddOrange:-8,        // orange : entre -8 et -15 °C·jours
+  thawNights:3,        // nuits regardées pour le dégel
+  tolMax:3,tolHours:4, // (bande) jour à peine positif
   windMax:25, gustMax:35  // seuils vol (km/h)
 };
 const SITES=[
   {id:'chx',name:'Chastreix',lat:45.517,lon:2.756,el:1400,x:1175,y:420},
-  {id:'md',name:'Mont-Dore',lat:45.541,lon:2.812,el:1450,x:960,y:722,top:1},
-  {id:'sy',name:'Puy de Sancy',lat:45.5283,lon:2.8142,el:1886,x:720,y:250},
-  {id:'cf',name:'Chaudefour',lat:45.545,lon:2.868,el:1250,x:480,y:830},
-  {id:'sb',name:'Super-Besse',lat:45.508,lon:2.858,el:1350,x:310,y:590},
+  {id:'md',name:'Mont-Dore',lat:45.541,lon:2.812,el:1450,x:980,y:760,top:1},
+  {id:'sy',name:'Puy de Sancy',lat:45.5283,lon:2.8142,el:1886,x:720,y:345,bottom:1},
+  {id:'cf',name:'Chaudefour',lat:45.545,lon:2.868,el:1250,x:480,y:880},
+  {id:'sb',name:'Super-Besse',lat:45.508,lon:2.858,el:1350,x:300,y:545},
   {id:'pdd',name:'Puy de Dôme',lat:45.7725,lon:2.9644,el:1465,x:1860,y:810,top:1},
   {id:'pl',name:'Plaine',lat:45.7867,lon:3.1692,el:332,x:1690,y:1372,bottom:1}
 ];
@@ -346,23 +353,23 @@ function days(i,until,H){
   const all=[...m.values()];
   return{past:all.filter(o=>o.d<today&&o.n>=20),today:all.find(o=>o.d===today)};
 }
-const kind=o=>o.max<0?'neg':(o.max<=CFG.tolMax&&o.pos<=CFG.tolHours?'sl':'pos');
+const kind=o=>o.mean<0?'neg':(o.min<=0?'sl':'pos'); // bleu : jour favorable (moyenne négative) · orange : moyenne positive mais regel la nuit · rouge : nuit sans gel
 function streak(past,tol){let n=0;for(let j=past.length-1;j>=0;j--){const k=kind(past[j]);if(k==='neg'||(tol&&k==='sl'))n++;else break}return n}
 function run(past,T,tol){let n=0;for(let j=past.length-1;j>=0;j--){const o=past[j],k=kind(o);if(o.mean<=T&&(k==='neg'||(tol&&k==='sl')))n++;else break}return n}
 function iceState(i,u,H){const D=days(i,u,H);
-  const R=CFG.rules.map(([N,T])=>({N,T,st:run(D.past,T,false),tl:run(D.past,T,true)}));
-  const s=R[0].tl;
-  const c=R.some(r=>r.st>=r.N)?'g':(R.some(r=>r.tl>=r.N)||s>=CFG.iceOrange?'o':'r');
-  return{s,R,c,D}}
+  const w=D.past.slice(-CFG.win),fdd=w.reduce((a,o)=>a+Math.min(0,o.mean),0);
+  const nf=D.past.slice(-CFG.thawNights).filter(o=>o.min>0).length; // nuits sans gel parmi les 3 derniers jours
+  const fav=w.filter(o=>o.mean<0).length; // jours favorables : moyenne du jour négative
+  let c=fav>=CFG.favGreen&&fdd<=CFG.fddGreen?'g':fav>=CFG.favOrange&&fdd<=CFG.fddOrange?'o':'r';
+  if(nf>=3)c='r';else if(nf===2&&c==='g')c='o';
+  return{fdd,fav,nf,c,D,n:w.length}}
+const fddTxt=v=>(Math.round(v)===0?'0':'−'+Math.abs(Math.round(v)))+' °C·j';
 // Refroidissement éolien (formule Environnement Canada / Météo-France), valable sous 10 °C et au-dessus de 4,8 km/h
 const WCS=['sy','md','cf'];
 function wc(t,v){if(t==null||v==null||t>10||v<=4.8)return t;const k=Math.pow(v,0.16);return 13.12+0.6215*t-11.37*k+0.3965*t*k}
-function frostColor(i,u){const st=iceState(i,u),td=st.D.today;let c=st.c;
-  if(td&&td.max>0){c=(kind(td)==='sl'&&c!=='r')?'o':'r'}
-  return c}
+function frostColor(i,u){return iceState(i,u).c}
 function frostMark(i,u){const c=frostColor(i,u);return c==='g'?' fg':c==='o'?' fo':''}
-let mode='obs';
-const U=()=>mode==='obs'||slot==='now'?hs(new Date()):slot;
+const U=()=>slot==='now'?hs(new Date()):slot;
 function greenFrom(i){const n=new Date();for(let k=1;k<=3;k++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k);if(iceState(i,ds(d)+'T00:00').c==='g')return d}return null}
 function flyState(v){if(!v)return'r';if(v.p>0.2||[45,48].includes(v.c)||v.c>=95)return'r';
   if(v.w>CFG.windMax||v.g>CFG.gustMax)return'r';if(v.w>CFG.windMax*.7||v.g>CFG.gustMax*.75)return'o';return'g'}
@@ -372,14 +379,13 @@ const idx=id=>SITES.findIndex(s=>s.id===id);
 function render(){
   if(!DATA){$('slots').innerHTML=slots().map(s=>`<button data-k="${s.k}" aria-pressed="${s.k===slot}">${esc(s.l)}</button>`).join('');return}
   const mdI=idx('md'),cfI=idx('cf');
-  $('slots').innerHTML=slots().map(s=>{const u=s.k==='now'?hs(new Date()):s.k,c=mode==='prev'?worst([frostColor(mdI,u),frostColor(cfI,u)]):'';return`<button data-k="${s.k}" aria-pressed="${s.k===slot}">${c==='g'||c==='o'?`<i class="cd ${c}"></i>`:''}${esc(s.l)}</button>`}).join('');
-  for(const b of document.querySelectorAll('.mode button'))b.setAttribute('aria-pressed',b.dataset.m===mode);
+  $('slots').innerHTML=slots().map(s=>{const gn=s.k!=='now'&&worst([frostColor(mdI,s.k),frostColor(cfI,s.k)])==='g';return`<button data-k="${s.k}" aria-pressed="${s.k===slot}"${gn?' class="gn" aria-label="'+esc(s.l)+', conditions glace réunies"':''}>${esc(s.l)}</button>`}).join('');
   $('mks').innerHTML=SITES.map((s,i)=>{const v=at(i,slot);if(!v)return'';const k=pk(v.c,v.day);
-    return`<button class="mk${s.bottom?' bot':''}${s.top?' top':''}${frostMark(i,U())}" data-i="${i}" style="left:${(s.x/2200*100).toFixed(2)}%;top:${((s.y-150)/1300*100).toFixed(2)}%" aria-label="${esc(s.name)} : ${LABEL[k]}, ${r0(v.t)} degrés">${ico(k)}<b>${r0(v.t)}°</b>${WCS.includes(s.id)?`<em>ressenti ${r0(wc(v.t,v.w))}°</em>`:''}${s.id==='pl'?`<em>${r0(v.w)} km/h ${card(v.dir)} · ${r0(v.rh)} %</em>`:''}<span>${esc(s.name)}</span></button>`}).join('');
+    return`<button class="mk${s.bottom?' bot':''}${s.top?' top':''}${frostMark(i,U())}" data-i="${i}" style="left:${(s.x/2200*100).toFixed(2)}%;top:${(s.y/1450*100).toFixed(2)}%" aria-label="${esc(s.name)} : ${LABEL[k]}, ${r0(v.t)} degrés">${ico(k)}<b>${r0(v.t)}°</b>${WCS.includes(s.id)?`<em>ressenti ${r0(wc(v.t,v.w))}°</em>`:''}${s.id==='pl'?`<em>${r0(v.w)} km/h ${card(v.dir)} · ${r0(v.rh)} %</em>`:''}<span>${esc(s.name)}</span></button>`}).join('');
   const ice=['md','cf'].map(id=>({id,...iceState(idx(id),U())}));
   const fl=['sy','pdd'].map(id=>{const v=at(idx(id),slot);return{id,v,c:flyState(v)}});
   const sn=snow();
-  $('sum').innerHTML=`<button class="sc" data-go="2"><h3>Glace <span class="dot ${worst(ice.map(o=>o.c))}"></span></h3>${ice.map(o=>`<div class="row"><span class="dot ${o.c}"></span>${esc(SITES[idx(o.id)].name)}<b>${o.s} j</b></div>`).join('')}</button>
+  $('sum').innerHTML=`<button class="sc" data-go="2"><h3>Glace <span class="dot ${worst(ice.map(o=>o.c))}"></span></h3>${ice.map(o=>`<div class="row"><span class="dot ${o.c}"></span>${esc(SITES[idx(o.id)].name)}<b>${o.fav} j</b></div>`).join('')}</button>
   <button class="sc" data-go="3"><h3>Vent</h3>${fl.map(o=>`<div class="row">${esc(SITES[idx(o.id)].name)}<b>${o.v?r0(o.v.w)+' <small>km/h</small>':'–'}</b></div>`).join('')}</button>
   <button class="sc snw" data-go="4"><h3>Neige Sancy</h3><div class="sg"><div><small>Manteau</small><b>${sn.dep==null?'–':r0(sn.dep)+' cm'}</b></div><div><small>Tombée 48 h</small><b>${r0(sn.past)} cm</b></div><div><small>À venir 48 h</small><b>${r0(sn.next)} cm</b></div></div><p class="av">Avalanche : <strong>${AVL[sn.a0.lv]}</strong> · ${esc(sn.a0.crit[0])}</p></button>`;
   $('pIce').innerHTML=iceHTML();
@@ -414,13 +420,17 @@ function sheet(html){$('pane').innerHTML='<button class="x" aria-label="Fermer" 
 function closeSheet(){$('sheet').classList.remove('on')}
 
 const stripHTML=o=>`<div class="strip">${o.D.past.slice(-14).map(x=>`<i style="background:${{neg:'#2b86c9',sl:'var(--mid)',pos:'var(--bad)'}[kind(x)]}" title="${x.d}"></i>`).join('')}</div>`;
-const rulesHTML=o=>`<p class="rules">${o.R.map(r=>`<span class="${r.st>=r.N?'ok':r.tl>=r.N?'mid':''}">${r.T} °C : ${Math.min(r.tl,r.N)}/${r.N} j</span>`).join('')}</p>`;
-const TSITES=['md','cf','chx','sb'];
+const rulesHTML=o=>`<p class="rules"><span class="${o.c==='g'?'ok':o.c==='o'?'mid':''}">Jours favorables : ${o.fav} sur les ${CFG.win} derniers</span><span class="${o.nf>=2?'bad':''}">Nuits sans gel (3 derniers jours) : ${o.nf}</span></p>`;
+const TSITES=['md','cf','chx','sb'];let LASTTEST=null;
+function testText(){const {d,res}=LASTTEST;let t='Sancy Condi · test du '+d+' (matin)\n';
+  for(const o of res){t+='\n'+SITES[idx(o.id)].name+' ('+SITES[idx(o.id)].el+' m) : '+{g:'vert',o:'orange',r:'rouge'}[o.c]+', '+o.fav+' jours favorables sur 21, nuits sans gel '+o.nf+'/3\njour ; max ; min ; moy ; h>0\n';
+    for(const x of o.D.past)t+=x.d+' ; '+f1(x.max)+' ; '+f1(x.min)+' ; '+f1(x.mean)+' ; '+x.pos+'\n'}
+  return t}
 async function testDate(d){
   const out=$('tstR');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){out.innerHTML='<p class="err">Choisis une date.</p>';return}
   const D=new Date(d+'T12:00');if(D>new Date()){out.innerHTML='<p class="err">Choisis une date passée.</p>';return}
-  const st=new Date(D.getFullYear(),D.getMonth(),D.getDate()-21);
+  const st=new Date(D.getFullYear(),D.getMonth(),D.getDate()-22);
   out.innerHTML='<p class="legend">Chargement…</p>';
   const S=TSITES.map(id=>SITES[idx(id)]);
   const q='?latitude='+S.map(s=>s.lat).join(',')+'&longitude='+S.map(s=>s.lon).join(',')+'&elevation='+S.map(s=>s.el).join(',')+'&start_date='+ds(st)+'&end_date='+d+'&hourly=temperature_2m&timezone=Europe%2FParis';
@@ -431,22 +441,22 @@ async function testDate(d){
   if(!J){out.innerHTML='<p class="err">Données indisponibles ici. Ça fonctionne quand l\'application tourne sur ton téléphone.</p>';return}
   const u=d+'T09:00';
   const res=TSITES.map((id,k)=>({id,...iceState(idx(id),u,J[k].hourly)}));
+  LASTTEST={d,res};
   const both=worst([res[0].c,res[1].c]);
   const nice=new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   out.innerHTML=`<div class="verdict"><span class="dot ${both}" style="display:inline-block;margin-right:8px"></span>Le ${esc(nice)} au matin : <b>${{g:'vert',o:'orange',r:'rouge'}[both]}</b> pour Mont-Dore et Chaudefour.</div>`+
-    res.map(o=>`<div class="row" style="margin-top:10px"><span class="dot ${o.c}"></span><strong>${esc(SITES[idx(o.id)].name)}</strong><b>${o.s} j</b></div>${stripHTML(o)}${rulesHTML(o)}`).join('')+
-    `<p class="legend">Bande : les 14 jours avant le ${+d.slice(8)}/${+d.slice(5,7)}, le plus récent à droite.</p>`;
+    res.map(o=>`<div class="row" style="margin-top:10px"><span class="dot ${o.c}"></span><strong>${esc(SITES[idx(o.id)].name)}</strong><b>${o.fav} j</b></div>${stripHTML(o)}${rulesHTML(o)}`).join('')+
+    `<p class="legend">Bande : les 14 jours avant le ${+d.slice(8)}/${+d.slice(5,7)}, le plus récent à droite.</p><button type="button" class="cpy" id="cpy">Copier les données</button><p class="legend" id="cpyMsg"></p>`;
 }
 function iceHTML(){
   const ids=['md','cf','chx','sb'],S=ids.map(id=>({id,...iceState(idx(id),U())})),realToday=ds(new Date());
   const last=S[0].D.past.slice(-14).map(o=>o.d);
   const strip=stripHTML;
-  const _unused=o=>`<div class="strip">${o.D.past.slice(-14).map(x=>`<i style="background:${{neg:'#2b86c9',sl:'var(--mid)',pos:'var(--bad)'}[kind(x)]}" title="${x.d}"></i>`).join('')}</div>`;
   const all=S.every(o=>o.c==='g');
-  let h=`<h2>Glace</h2><p class="legend" style="margin-top:0">${mode==='obs'?'Observé':'Prévu · '+esc((slots().find(x=>x.k===slot)||{l:''}).l)}</p>
-  <div class="verdict">${all?'Les 4 sites sont au vert : conditions quasi sûres au Mont-Dore.':S[0].c==='g'&&S[1].c==='g'?'Mont-Dore et Chaudefour au vert. Chastreix ou Super-Besse pas encore : à confirmer.':'Pas encore assez de jours de gel d\'affilée sur les sites principaux.'}</div>`;
-  h+=S.map(o=>`<div class="row" style="margin-top:12px"><span class="dot ${o.c}"></span><strong>${esc(SITES[idx(o.id)].name)}</strong> <span style="color:var(--mute)">${SITES[idx(o.id)].el} m</span><b>${o.s} j</b></div>${strip(o)}<p class="rules">${o.R.map(r=>`<span class="${r.st>=r.N?'ok':r.tl>=r.N?'mid':''}">${r.T} °C : ${Math.min(r.tl,r.N)}/${r.N} j</span>`).join('')}</p>${mode==='prev'&&o.c!=='g'?`<p class="legend" style="margin:2px 0 0">${(d=>d?'Vert prévu à partir de '+d.toLocaleDateString('fr-FR',{weekday:'long'}):'Pas de vert prévu dans les 3 jours')(greenFrom(idx(o.id)))}</p>`:''}`).join('');
-  h+=`<p class="legend"><span class="neg">■ gel</span> · <span class="sl">■ brièvement positif</span> · <span class="pos">■ dégel</span></p>`;
+  let h=`<h2>Glace</h2><p class="legend" style="margin-top:0">${slot==='now'?'Maintenant':'Prévu · '+esc((slots().find(x=>x.k===slot)||{l:''}).l)}</p>
+  <div class="verdict">${all?'Les 4 sites sont au vert : conditions quasi sûres au Mont-Dore.':S[0].c==='g'&&S[1].c==='g'?'Mont-Dore et Chaudefour au vert. Chastreix ou Super-Besse pas encore : à confirmer.':'Pas encore assez de jours favorables, ou dégel en cours, sur les sites principaux.'}</div>`;
+  h+=S.map(o=>`<div class="row" style="margin-top:12px"><span class="dot ${o.c}"></span><strong>${esc(SITES[idx(o.id)].name)}</strong> <span style="color:var(--mute)">${SITES[idx(o.id)].el} m</span><b>${o.fav} j</b></div>${strip(o)}${rulesHTML(o)}${o.c!=='g'?`<p class="legend" style="margin:2px 0 0">${(d=>d?'Vert prévu à partir de '+d.toLocaleDateString('fr-FR',{weekday:'long'}):'Pas de vert prévu dans les 3 jours')(greenFrom(idx(o.id)))}</p>`:''}`).join('');
+  h+=`<p class="legend"><span class="neg">■ jour favorable</span> · <span class="sl">■ doux mais regel la nuit</span> · <span class="pos">■ nuit sans gel</span></p>`;
   h+=`<table><thead><tr><th>Jour</th><th>Mont-Dore<br>max / min</th><th>Chaudefour<br>max / min</th></tr></thead><tbody>`;
   const cell=(o)=>{if(!o)return'<td>–</td>';const k=kind(o);return`<td><span class="${k}">${f1(o.max)}°</span> / ${f1(o.min)}°<br><span style="font-size:13px">moy. <b>${f1(o.mean)}°</b></span>${o.pos?`<br><span style="color:var(--mute);font-size:13px">${o.pos} h au-dessus de 0</span>`:''}</td>`};
   const md=new Map(S[0].D.past.map(o=>[o.d,o])),cf=new Map(S[1].D.past.map(o=>[o.d,o]));
@@ -474,7 +484,7 @@ function siteDetail(i){
   let r=`<h2>${esc(s.name)}</h2>${cl.length?`<div class="scams">${camHTML(cl)}</div>`:''}<p class="legend">${s.el} m · prochaines 48 h</p><table><thead><tr><th>Heure</th><th></th><th>Temp.</th>${W?'<th>Ressenti</th>':''}${HU?'<th>Hum.</th>':''}<th>Vent / raf.</th><th>Pluie</th></tr></thead><tbody>`;
   for(let j=ni;j<ni+48&&j<h.time.length;j+=3){const t=h.time[j];
     r+=`<tr><td>${wd(t)} ${+t.slice(11,13)} h</td><td>${ico(pk(h.weather_code[j],h.is_day[j]))}</td><td>${r0(h.temperature_2m[j])}°</td>${W?`<td>${r0(wc(h.temperature_2m[j],h.wind_speed_10m[j]))}°</td>`:''}${HU?`<td>${r0(h.relative_humidity_2m[j])} %</td>`:''}<td>${r0(h.wind_speed_10m[j])} / ${r0(h.wind_gusts_10m[j])} ${card(h.wind_direction_10m[j])}</td><td>${f1(h.precipitation[j])} mm</td></tr>`}
-  sheet(r+'</tbody></table>');camErr($('pane'));
+  sheet(r+'</tbody></table>'+cmpHTML(i));camErr($('pane'));
 }
 
 function cams(){
@@ -484,7 +494,7 @@ function cams(){
 }
 
 function demo(){
-  const n=new Date(),start=new Date(n.getFullYear(),n.getMonth(),n.getDate()-14),N=17*24,time=[];
+  const n=new Date(),start=new Date(n.getFullYear(),n.getMonth(),n.getDate()-25),N=28*24,time=[];
   for(let j=0;j<N;j++)time.push(hs(new Date(start.getTime()+j*36e5)));
   return SITES.map((s,si)=>{const H={time,relative_humidity_2m:[],temperature_2m:[],weather_code:[],is_day:[],wind_speed_10m:[],wind_gusts_10m:[],wind_direction_10m:[],precipitation:[],snowfall:[],snow_depth:[]};
     for(let j=0;j<N;j++){const hr=j%24,day=Math.floor(j/24);
@@ -498,28 +508,55 @@ function demo(){
     return{hourly:H,current:{relative_humidity_2m:H.relative_humidity_2m[k],temperature_2m:H.temperature_2m[k],weather_code:H.weather_code[k],is_day:H.is_day[k],wind_speed_10m:H.wind_speed_10m[k],wind_gusts_10m:H.wind_gusts_10m[k],wind_direction_10m:H.wind_direction_10m[k],precipitation:0}}});
 }
 
+const MODELS=[['meteofrance_arome_france_hd','AROME HD'],['icon_seamless','ICON'],['ecmwf_ifs025','ECMWF']];
+let CMP=null;
+const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);const j=await r.json();return Array.isArray(j)?j:[j]};
+function fill(a,b){ // complète les trous du modèle Météo-France par le meilleur modèle disponible
+  if(!a)return b;if(!b)return a;
+  return a.map((x,k)=>{const y=b[k];if(!y)return x;const H={...x.hourly},C={...(x.current||{})};
+    const same=x.hourly.time.length===y.hourly.time.length&&x.hourly.time[0]===y.hourly.time[0];
+    for(const key in y.hourly){if(key==='time')continue;const A=H[key];
+      if(!A||!same)H[key]=y.hourly[key];else H[key]=A.map((v,j)=>v==null?y.hourly[key][j]:v)}
+    if(!same)H.time=y.hourly.time;
+    for(const key in (y.current||{}))if(C[key]==null)C[key]=y.current[key];
+    return{...x,hourly:H,current:C}})}
 async function load(){
   $('upd').textContent='Chargement…';
   const v='temperature_2m,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation';
-  const u='https://api.open-meteo.com/v1/forecast?latitude='+SITES.map(s=>s.lat).join(',')+'&longitude='+SITES.map(s=>s.lon).join(',')+'&elevation='+SITES.map(s=>s.el).join(',')+'&current='+v+'&hourly='+v+',snowfall,snow_depth&past_days=14&forecast_days=3&timezone=Europe%2FParis';
-  try{
-    const r=await fetch(u);if(!r.ok)throw new Error(r.status);
-    const j=await r.json();DATA=Array.isArray(j)?j:[j];isDemo=false;
+  const loc='?latitude='+SITES.map(s=>s.lat).join(',')+'&longitude='+SITES.map(s=>s.lon).join(',')+'&elevation='+SITES.map(s=>s.el).join(',')+'&timezone=Europe%2FParis';
+  const u='https://api.open-meteo.com/v1/forecast'+loc+'&current='+v+'&hourly='+v+',snowfall,snow_depth&past_days=25&forecast_days=3';
+  const [A,B]=await Promise.allSettled([getJ(u+'&models=meteofrance_seamless'),getJ(u)]);
+  const a=A.status==='fulfilled'?A.value:null,b=B.status==='fulfilled'?B.value:null;
+  if(a||b){
+    DATA=fill(a,b);isDemo=false;
     try{localStorage.setItem('sancy-v1',JSON.stringify({t:Date.now(),d:DATA}))}catch(e){}
-    $('upd').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  }catch(e){
+    $('upd').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(a?' · Météo-France AROME':'');
+  }else{
     let c=null;try{c=JSON.parse(localStorage.getItem('sancy-v1'))}catch(_){}
     if(c&&c.d){DATA=c.d;isDemo=false;$('upd').textContent='Hors ligne · données du '+new Date(c.t).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}
     else{DATA=demo();isDemo=true;$('upd').textContent='Données d\'exemple'}
   }
   $('demo').style.display=isDemo?'block':'none';
   render();
+  try{CMP=await getJ('https://api.open-meteo.com/v1/forecast'+loc+'&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=3&models='+MODELS.map(m=>m[0]).join(','))}catch(e){CMP=isDemo?demoCmp():null}
   try{const r=await fetch('https://aviationweather.gov/api/data/metar?ids=LFLC&format=raw');if(r.ok){const t=(await r.text()).trim();if(t){METAR=t;render()}}}catch(e){}
 }
+function demoCmp(){return DATA.map((d,k)=>{const h=d.hourly,o={time:h.time};
+  MODELS.forEach(([m],n)=>{o['temperature_2m_'+m]=h.temperature_2m.map((t,j)=>t==null?null:Math.round((t+(n-1)*(0.8+k*0.2)+Math.sin(j/5+n))*10)/10);
+    o['wind_speed_10m_'+m]=h.wind_speed_10m.map((w,j)=>Math.round(w*(0.85+n*0.12)));o['precipitation_'+m]=h.precipitation.map(p=>p)});return{hourly:o}})}
+function cmpHTML(i){
+  if(!CMP||!CMP[i])return'';const h=CMP[i].hourly,ni=h.time.findIndex(t=>t>=hs(new Date()));if(ni<0)return'';
+  let r=`<h3 class="cmh">Comparaison des modèles</h3><p class="legend" style="margin-top:0">Température · vent moyen (km/h). En orange : écart de plus de 3 °C ou 15 km/h entre modèles.</p><table class="cmp"><thead><tr><th>Heure</th>${MODELS.map(m=>`<th>${m[1]}</th>`).join('')}</tr></thead><tbody>`;
+  for(let j=ni;j<ni+48&&j<h.time.length;j+=6){const t=h.time[j];
+    const T=MODELS.map(m=>(h['temperature_2m_'+m[0]]||[])[j]),Wv=MODELS.map(m=>(h['wind_speed_10m_'+m[0]]||[])[j]);
+    const tv=T.filter(x=>x!=null),wv=Wv.filter(x=>x!=null);
+    const dis=(tv.length>1&&Math.max(...tv)-Math.min(...tv)>3)||(wv.length>1&&Math.max(...wv)-Math.min(...wv)>15);
+    r+=`<tr${dis?' class="dis"':''}><td>${wd(t)} ${+t.slice(11,13)} h</td>${T.map((x,n)=>`<td>${x==null?'–':r0(x)+'° · '+r0(Wv[n])}</td>`).join('')}</tr>`}
+  return r+'</tbody></table>'}
 
-document.querySelector('.mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;render()});
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.k;render()});
 $('mks').addEventListener('click',e=>{const b=e.target.closest('.mk');if(b&&DATA)siteDetail(+b.dataset.i)});
+document.addEventListener('click',async e=>{if(e.target.id!=='cpy'||!LASTTEST)return;const t=testText();try{await navigator.clipboard.writeText(t);$('cpyMsg').textContent='Données copiées.'}catch(_){const ta=document.createElement('textarea');ta.value=t;ta.rows=8;ta.style.width='100%';ta.readOnly=true;$('cpyMsg').textContent='Copie bloquée : sélectionne le texte ci-dessous et copie-le.';$('cpyMsg').after(ta)}});
 $('tstF').addEventListener('submit',e=>{e.preventDefault();testDate($('tstD').value)});
 $('tstD').addEventListener('input',()=>{const o=$('tstR');if(o.querySelector('.err'))o.innerHTML=''});
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))closeSheet()});
